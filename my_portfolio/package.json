@@ -5,12 +5,11 @@
   "private": true,
   "scripts": {
     "vercel-build": "npm run build:frontend",
-    "build:frontend": "npm run build --prefix frontend",
-    "dev:backend": "npm run dev --prefix backend",
-    "dev": "npx -y concurrently --kill-others -n \"frontend,backend\" -c \"cyan,magenta\" \"npm run dev --prefix frontend\" \"npm run dev --prefix backend\"",
-    "build:frontend": "npm run build --prefix frontend",
-    "build:backend": "npm run build --prefix backend",
-    "build": "npm run build --prefix backend && npm run build --prefix frontend",
+    "build:frontend": "node init && npm run build --prefix frontend",
+    "dev:backend": "node init && npm run dev --prefix backend",
+    "dev": "node init && npx -y concurrently --kill-others -n \"frontend,backend\" -c \"cyan,magenta\" \"npm run dev --prefix frontend\" \"npm run dev --prefix backend\"",
+    "build:backend": "node init && npm run build --prefix backend",
+    "build": "node init && npm run build --prefix backend && npm run build --prefix frontend",
     "seed": "npm run seed --prefix backend"
   }
 }
